@@ -30,6 +30,7 @@ not need FUSE.
 ```bash
 sudo apt-get install libmagic1                    # Ubuntu/Debian; see below
 curl -LsSf https://astral.sh/uv/install.sh | sh   # skip if uv is installed
+export PATH="$HOME/.local/bin:$PATH"              # this shell only; see below
 uv tool install --python 3.13 rapyuta-io-cli
 ```
 
@@ -39,6 +40,10 @@ uv tool install --python 3.13 rapyuta-io-cli
   install `file-libs`, on macOS `brew install libmagic`.
 - `--python 3.13` keeps `rio` on a Python version that CI tests (3.10 to 3.13).
   Without it, uv picks the newest Python it can find.
+- The uv installer adds `~/.local/bin` to `PATH` in your shell profile, but
+  only new shells read it. The `export` line makes `uv` and `rio` work in the
+  current shell. If a new shell still cannot find `rio`, run
+  `uv tool update-shell`.
 - uv puts `rio` in `~/.local/bin` (`uv tool dir --bin`). If an `AppImage` is
   still installed at `/usr/local/bin/rio`, check which one runs with
   `type -a rio`.
