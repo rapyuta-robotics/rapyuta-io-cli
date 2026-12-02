@@ -19,7 +19,8 @@ curl -fSsL https://cli.rapyuta.io/install.sh | bash
 ```
 
 > Note: The `AppImage` is a self-contained executable that can be run on any Linux distribution.
-However, it is not supported for non-Linux systems.
+However, it is not supported for non-Linux systems. On macOS, install with `uv` instead (see below);
+the macOS steps there are not tested yet.
 
 ### Installing with `uv`
 
